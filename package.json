@@ -1,0 +1,14 @@
+{
+  "name": "code-collab-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run start --prefix server\" \"npm run start --prefix client\"",
+    "share": "concurrently \"npm run dev\" \"npx localtunnel --port 3000\"",
+    "share:cf": "concurrently \"npm run dev\" \"\\\"C:\\\\Program Files (x86)\\\\cloudflared\\\\cloudflared.exe\\\" tunnel --url http://localhost:3000\"",
+    "share:cf:prod": "cmd /c \"npm.cmd run build --prefix client && npm.cmd run start --prefix server\" & \"C:\\\\Program Files (x86)\\\\cloudflared\\\\cloudflared.exe\" tunnel --url http://localhost:5000"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "localtunnel": "^2.0.2"
+  }
+}

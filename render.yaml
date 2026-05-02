@@ -1,0 +1,20 @@
+# Render Blueprint: New → Blueprint → paste this repo URL, or connect Git and use "render.yaml".
+# Set ALLOWED_ORIGINS in the dashboard after you have your Vercel production URL.
+
+services:
+  - type: web
+    name: code-collab-api
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOW_VERCEL_PREVIEWS
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        sync: false
